@@ -2,13 +2,47 @@
   "name": "tasti-demo-morning-sheet",
   "private": true,
   "type": "module",
-  "version": "1.0.0",
-  "description": "Public demo: one morning sheet across four sites, built from POS data and supplier invoices.",
+  "version": "2.0.0",
+  "description": "Public demo: one morning sheet across four sites from POS data and supplier invoices, plus tomorrow's rota proposed from tomorrow's demand under BC rules.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "dev": "node scripts/dev.mjs",
-    "check": "node scripts/selftest.mjs",
-    "parse": "node scripts/parse-invoice.mjs",
-    "seed": "node scripts/seed-square.mjs",
-    "seed:dry": "node scripts/seed-square.mjs --dry-run"
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "test": "vitest run",
+    "e2e": "npm run build && playwright test",
+    "media": "npm run build && MEDIA=1 playwright test e2e/media.spec.ts",
+    "parse": "tsx scripts/parse-invoice.ts",
+    "seed": "tsx scripts/seed-square.ts",
+    "seed:dry": "tsx scripts/seed-square.ts --dry-run",
+    "sync:check": "node ../harbour-data/sync.mjs . --check"
+  },
+  "dependencies": {
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource-variable/geist": "^5.3.1",
+    "@fontsource-variable/geist-mono": "^5.3.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2",
+    "tsx": "^4.20.0"
   }
 }
