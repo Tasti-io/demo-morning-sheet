@@ -73,9 +73,11 @@ describe("dates without a clock", () => {
     expect(vancouverToday(new Date("2026-10-09T06:59:00Z"))).toBe("2026-10-08");
     expect(vancouverToday(new Date("2026-10-09T07:01:00Z"))).toBe("2026-10-09");
   });
-  it("and in winter, at UTC 08:00", () => {
-    expect(vancouverToday(new Date("2026-12-14T07:59:00Z"))).toBe("2026-12-13");
-    expect(vancouverToday(new Date("2026-12-14T08:01:00Z"))).toBe("2026-12-14");
+  it("and in winter, whichever offset the zone database gives Vancouver", () => {
+    // UTC-8 under the old rules, UTC-7 if B.C. keeps daylight time all year (newer
+    // tzdata). These instants fall on the same side of midnight under both.
+    expect(vancouverToday(new Date("2026-12-14T06:30:00Z"))).toBe("2026-12-13");
+    expect(vancouverToday(new Date("2026-12-14T09:00:00Z"))).toBe("2026-12-14");
   });
   it("date arithmetic crosses months, years and the clock change", () => {
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
