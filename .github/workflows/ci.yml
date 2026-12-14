@@ -29,12 +29,11 @@ jobs:
       - run: npm ci
 
       # The vendored Harbour & Co data and design tokens must match harbour-data exactly.
-      # The ref flips to main once Tasti-io/harbour-data#1 merges.
       - name: Check out harbour-data
         uses: actions/checkout@v4
         with:
           repository: Tasti-io/harbour-data
-          ref: v2
+          ref: main
           path: harbour-data-src
       - name: Harbour data drift check
         run: node harbour-data-src/sync.mjs . --check
