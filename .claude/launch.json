@@ -1,6 +1,11 @@
 {
   "version": "0.0.1",
   "configurations": [
-    { "name": "morning-sheet", "runtimeExecutable": "node", "runtimeArgs": ["scripts/dev.mjs"], "port": 3010 }
+    {
+      "name": "morning-sheet",
+      "runtimeExecutable": "npm",
+      "runtimeArgs": ["run", "dev"],
+      "port": 3010
+    }
   ]
 }

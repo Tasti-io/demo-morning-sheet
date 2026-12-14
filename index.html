@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>Morning sheet · a working demo by Tasti.io</title>
+    <meta
+      name="description"
+      content="One page a four-site restaurant group reads before opening: yesterday against each site's own normal, supplier price drift per kilogram, and tomorrow's rota under BC employment rules, waiting for a manager to approve."
+    />
+    <link rel="canonical" href="https://morning-sheet.tasti.io/" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#f6f7f7" />
+    <meta name="color-scheme" content="light dark" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Tasti.io demos" />
+    <meta property="og:url" content="https://morning-sheet.tasti.io/" />
+    <meta property="og:title" content="Morning sheet · a working demo by Tasti.io" />
+    <meta
+      property="og:description"
+      content="Yesterday, the invoices and tomorrow's rota for Harbour &amp; Co, on one page. No model on a page view; every figure is arithmetic you can check."
+    />
+    <meta property="og:image" content="https://morning-sheet.tasti.io/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Morning sheet · a working demo by Tasti.io" />
+    <meta name="twitter:description" content="Did yesterday make money? And who works tomorrow? One page, four sites." />
+    <meta name="twitter:image" content="https://morning-sheet.tasti.io/og.png" />
+
+    <script>
+      // Theme before first paint, so dark visitors never see a white flash.
+      (() => {
+        let t = null;
+        try {
+          t = localStorage.getItem("tasti-theme");
+        } catch {}
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+        document.documentElement.dataset.theme = t;
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <p style="padding: 24px; font-family: system-ui">
+        The morning sheet needs JavaScript to draw. The numbers are at /api/sheet, /api/costs and /api/tomorrow as JSON.
+      </p>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
